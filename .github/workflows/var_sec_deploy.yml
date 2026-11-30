@@ -1,6 +1,6 @@
 name: Variable and secrets Deployment
 on:
-  push:
+  workflow_dispatch:
     branches:
       - main
       - dev

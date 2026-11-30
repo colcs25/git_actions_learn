@@ -1,6 +1,6 @@
 name: Conditional jobs and steps Website Deployment
 on:
-  push:
+  workflow_dispatch:
     branches:
       - main
 jobs:

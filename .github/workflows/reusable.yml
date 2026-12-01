@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get Code
-        run: actions/download-artifact@v7
+        uses: actions/download-artifact@v7
         with:
           name: ${{ inputs.artifact-name}}
       - name: Output Information

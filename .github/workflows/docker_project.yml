@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: "project/docker Project"
+        working-directory: "project/Docker Project"
     env:
       MONGODB_CONNECTION_PROTOCOL: mongodb+srv
       MONGODB_CLUSTER_ADDRESS: colcs-cluster.5xukrjr.mongodb.net
@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: "project/docker Project"
+        working-directory: "project/Docker Project"
     steps:
       - name: Output information
         env:

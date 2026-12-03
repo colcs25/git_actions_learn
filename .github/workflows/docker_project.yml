@@ -11,6 +11,9 @@ jobs:
   test:
     environment: testing
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "project/docker Project"
     env:
       MONGODB_CONNECTION_PROTOCOL: mongodb+srv
       MONGODB_CLUSTER_ADDRESS: colcs-cluster.5xukrjr.mongodb.net
@@ -37,6 +40,9 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "project/docker Project"
     steps:
       - name: Output information
         env:

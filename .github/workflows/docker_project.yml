@@ -40,9 +40,6 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: "project/Docker Project"
     steps:
       - name: Output information
         env:

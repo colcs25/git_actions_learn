@@ -11,6 +11,8 @@ jobs:
   test:
     environment: testing
     runs-on: ubuntu-latest
+    container: 
+      image: node:18
     defaults:
       run:
         working-directory: "project/Docker Project"

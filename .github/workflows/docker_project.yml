@@ -15,7 +15,7 @@ jobs:
       image: node:22
     defaults:
       run:
-        working-directory: "project/docker-project"
+        working-directory: project/docker-project
     env:
       MONGODB_CONNECTION_PROTOCOL: mongodb+srv
       MONGODB_CLUSTER_ADDRESS: colcs-cluster.5xukrjr.mongodb.net

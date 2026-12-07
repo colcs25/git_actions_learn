@@ -12,10 +12,10 @@ jobs:
     environment: testing
     runs-on: ubuntu-latest
     container: 
-      image: node:18
+      image: node:22
     defaults:
       run:
-        working-directory: "project/Docker Project"
+        working-directory: "project/docker-project"
     env:
       MONGODB_CONNECTION_PROTOCOL: mongodb+srv
       MONGODB_CLUSTER_ADDRESS: colcs-cluster.5xukrjr.mongodb.net

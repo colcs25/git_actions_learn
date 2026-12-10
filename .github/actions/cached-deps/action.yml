@@ -5,9 +5,9 @@ runs:
   steps:
     - name: Cache dependencies
       id: cache
-      uses: actions/cache@v3
+      uses: actions/cache@v6
       with:
-        path: node_modules
+        path: ~/.npm
         key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
     - name: Install dependencies
       if: steps.cache.outputs.cache-hit != 'true'

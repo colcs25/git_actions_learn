@@ -5,6 +5,10 @@ inputs:
     description: 'Wheater to cache the dependencies or not.'
     required: true
     default: 'true'
+outputs:
+  used-cache:
+    description: 'Whether the cache was used or not.'
+    value: ${{ steps.install-deps.outputs.cache }}
 runs:
   using: 'composite'
   steps:
@@ -16,7 +20,10 @@ runs:
         path: project/custom-actions-project/node_modules
         key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
     - name: Install dependencies
+      id: install-deps
       if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != 'true'
-      run: npm ci
+      run: |
+        npm ci
+        echo "cache='${{inputs.caching}}'" >> $GITHUB_OUTPUT
       shell: bash
       working-directory: project/custom-actions-project

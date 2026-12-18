@@ -3,6 +3,18 @@ import * as github from '@actions/github'
 import * as exec from '@actions/exec'
 
 function run() {
-  core.notice('Hello from my custom action!')
+    // Get input values
+  const bucket = core.getInput('bucket', { required: true });
+  const bucketRegion =core.getInput('bucket-region', { required: true });
+  const distFolder = core.getInput('dist-folder', { required: true });
+
+  // Upload files to S3 bucket
+  const s3Uri = `s3://${bucket}`;
+  exec.exec(`aws s3 sync ${distFolder} ${s3Uri} --region ${bucketRegion}`);
+
+
+
+  
+  core.notice('Hello from my custom action!');
 }
 run();

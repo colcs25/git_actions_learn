@@ -1,6 +1,6 @@
 name: Docker Deployment (Container)
 on:
-  push:
+  workflow_dispatch:
     branches:
       - main
       - dev

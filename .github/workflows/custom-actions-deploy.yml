@@ -1,6 +1,6 @@
 name: Custom Actions Deployment
 on:
-  push:
+  workflow_dispatch:
     branches:
       - main
 jobs:
